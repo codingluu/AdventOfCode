@@ -1,0 +1,12 @@
+{
+  "type": "module",
+  "scripts": {
+    "solve": "node",
+    "watch": "node --watch",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
+  }
+}
