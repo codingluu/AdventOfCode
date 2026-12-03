@@ -1,0 +1,10 @@
+inputs/
+aufgaben/
+
+# Umgebung / Secrets (z.B. AoC-Session-Cookie, falls du Inputs mal per Script lädst)
+.env
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
