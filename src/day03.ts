@@ -4,6 +4,7 @@ const forrest = readMap("./inputs/inputs03.txt");
 // const forrest = readMap("./inputs/inputs03_demo.txt"); // Demo Forrest sollte 6 geben
 
 let sum = 0;
+let diagSum = 0;
 
 // console.log(forrest);
 
@@ -37,7 +38,7 @@ function isDiagSquare(x: number, y: number): void{
                 let shiftX = x2 - x;
                 try {
                     if(forrest[y+shiftX][x-shiftY] == "#" && forrest[y2+shiftX][x2-shiftY] == "#"){
-                        sum++
+                        diagSum++
                     }
                 } catch (error) {
                 }
@@ -46,4 +47,5 @@ function isDiagSquare(x: number, y: number): void{
     } 
 }
 
-console.log(sum);
+console.log("Quadrate: ", sum); // 374
+console.log("Quadrate inkl Diagonale: ", sum + diagSum); // 1920
