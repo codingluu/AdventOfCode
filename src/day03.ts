@@ -1,16 +1,17 @@
 import { readMap } from "./utils.ts";
 
 const forrest = readMap("./inputs/inputs03.txt");
-// const forrest = readMap("./inputs/inputs03_demo.txt"); // Demo Forrest sollte 5 geben
+// const forrest = readMap("./inputs/inputs03_demo.txt"); // Demo Forrest sollte 6 geben
 
 let sum = 0;
 
-console.log(forrest);
+// console.log(forrest);
 
 for(let y = 0; y < forrest.length; y++){
     for(let x = 0; x < forrest[y].length; x++){
         if(forrest[y][x] == "#"){
             isSquare(x, y);
+            isDiagSquare(x, y);
         }
     }
 }
@@ -26,6 +27,23 @@ function isSquare(x: number, y: number): void{
             }
         }
     }
+}
+
+function isDiagSquare(x: number, y: number): void{
+    for(let y2 = y + 1; y2 < forrest.length; y2++){
+        for (let x2 = x + 1; x2 < forrest[y2].length; x2++){
+            if(forrest[y2][x2] == "#"){
+                let shiftY = y2 - y;
+                let shiftX = x2 - x;
+                try {
+                    if(forrest[y+shiftX][x-shiftY] == "#" && forrest[y2+shiftX][x2-shiftY] == "#"){
+                        sum++
+                    }
+                } catch (error) {
+                }
+            }
+        }
+    } 
 }
 
 console.log(sum);
