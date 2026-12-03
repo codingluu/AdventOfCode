@@ -1,3 +1,4 @@
+node_modules/
 inputs/
 aufgaben/
 
@@ -8,3 +9,8 @@ aufgaben/
 .DS_Store
 Thumbs.db
 .vscode/
+
+# Build-Output / Logs
+dist/
+*.log
+npm-debug.log*
