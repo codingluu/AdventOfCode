@@ -21,5 +21,6 @@ for(const [zahl, anzahl] of bottomThree){
     bottomProdukt *= zahl;
 }
 
-console.log("Meiste: ", topProdukt);
-console.log("Wenigste: ", bottomProdukt);
+console.log("Meiste: ", topProdukt); // Meiste:  30132480
+console.log("Wenigste: ", bottomProdukt); // Wenigste:  13971330
+

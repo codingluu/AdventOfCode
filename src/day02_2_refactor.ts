@@ -33,4 +33,4 @@ for(let color of order){
     position = ziel;
 }
 
-console.log(sum);
+console.log(sum); // 6391

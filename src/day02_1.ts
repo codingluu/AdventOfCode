@@ -32,4 +32,4 @@ do{
     i++;
 } while (i < program.length);
 
-console.log("Result ", distance);
+console.log("Result ", distance); //3880

@@ -46,4 +46,4 @@ do{
     i++;
 } while (i < sortedProgram.length);
 
-console.log("Result ", distance);
+console.log("Result ", distance); // 6391

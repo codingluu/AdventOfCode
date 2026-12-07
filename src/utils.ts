@@ -27,3 +27,9 @@ export function readMap(path: string): string[][]{
   
     return map;
 }
+
+export function readLines(path: string): string[] {
+  return readFileSync(path, "utf8")
+    .trim()
+    .split(/\r?\n/)
+}

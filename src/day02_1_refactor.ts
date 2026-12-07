@@ -20,4 +20,4 @@ for(let i = 0; i < program.length; i++){
     positon = indexOfColor(program[i]);
 }
 
-console.log(sum);
+console.log(sum); // 3880
