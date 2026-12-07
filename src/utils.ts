@@ -1,5 +1,5 @@
 import { isUtf8 } from "node:buffer";
-import { readFileSync } from "node:fs";
+import { read, readFileSync } from "node:fs";
 
 export function readNumbers(path: string): number[] {
   return readFileSync(path, "utf8")
@@ -33,3 +33,11 @@ export function readLines(path: string): string[] {
     .trim()
     .split(/\r?\n/)
 }
+
+export function readLinesAsOneLine(path: string): string[] {
+  return readFileSync(path, "utf8")
+    .trim()
+    .replace(/\r?\n/g, "")
+    .split("")
+}
+ 

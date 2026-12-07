@@ -1,4 +1,4 @@
-import { readMap } from "./utils.ts";
+import { readLinesAsOneLine, readMap } from "./utils.ts";
 
 const data = readMap("inputs/inputs04.txt");
 
@@ -36,4 +36,6 @@ for(const line of data){
     commands += getLenghtOfSequence(line);
 }
 
-console.log(commands); // 8122
+console.log(commands, " Commands Part 1"); // 8122
+
+console.log(getLenghtOfSequence(readLinesAsOneLine("inputs/inputs04.txt")), " Commands Part 2"); // 1902
