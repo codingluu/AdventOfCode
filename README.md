@@ -21,8 +21,6 @@ Im Stammverzeichnis des Repos:
 npm run solve -- src/day01.ts
 ```
 
-Die Lösung liest `inputs/input1.txt` ein. Die Datei enthält eine Zahl pro Zeile. `day01.ts` zählt, wie oft jede Zahl vorkommt, und gibt die Produkte der drei am häufigsten beziehungsweise am seltensten vorkommenden Zahlen aus.
-
 ## TypeScript prüfen
 
 ```bash
