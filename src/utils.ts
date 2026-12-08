@@ -41,3 +41,8 @@ export function readLinesAsOneLine(path: string): string[] {
     .split("")
 }
  
+export function readWords(path: string): string[] {
+  return readFileSync(path, "utf8")
+    .trim()
+    .split(" ")
+}
