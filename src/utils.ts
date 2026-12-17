@@ -46,3 +46,9 @@ export function readWords(path: string): string[] {
     .trim()
     .split(" ")
 }
+
+export function readDataSplit(path: string, splitChar: string):string[]{
+  return readFileSync(path, "utf8")
+    .trim()
+    .split(splitChar)
+}
