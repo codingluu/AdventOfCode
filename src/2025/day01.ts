@@ -2,6 +2,8 @@ import { readLines } from "../utils.ts";
 
 const data = readLines("inputs/inputs_2025_01.txt"); 
 
+const startPos: number = 50;
+
 function getRotation(index: number): string{
     return data[index].slice(0,1);
 }
@@ -19,15 +21,49 @@ function getPos(start: number, distance: number, direction: string): number{
     }
 }
 
-let actualPos = 50;
-let password = 0;
 
-for(let i = 0; i < data.length; i++){
-    actualPos = getPos(actualPos, getDistance(i), getRotation(i));
-    if(actualPos === 0){
-        console.log(i)
-        password ++;
+function simpleMethod(): number{
+    let actualPos = startPos;
+    let password = 0;
+    for(let i = 0; i < data.length; i++){
+        actualPos = getPos(actualPos, getDistance(i), getRotation(i));
+        if(actualPos === 0 ){
+            password ++;
+        }
     }
+    return password;
 }
 
-console.log("Passwort: ", password);
+function secondMethod(): number{
+    let actualPos = startPos;
+    let password = 0;
+
+    for(let i = 0; i < data.length; i++){
+        let rotation = getRotation(i);
+        let distance = getDistance(i);
+
+        if(rotation === "R"){
+            for(let j = 0; j < distance; j++){
+                actualPos ++;
+                if (actualPos%100 === 0){
+                    password ++;
+                }
+            }
+        }
+
+        if(rotation === "L"){
+            for(let j = 0; j < distance; j++){
+                actualPos --;
+                if (actualPos%100 === 0){
+                    password ++;
+                }
+            }
+        }
+    }
+
+
+    return password;
+}
+
+console.log("Passwort mit Methode 1: ", simpleMethod()); // 1026
+console.log("Passwort mit Methode 2: ", secondMethod()); // 5923
