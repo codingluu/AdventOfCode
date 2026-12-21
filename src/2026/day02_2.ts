@@ -1,4 +1,4 @@
-import { readChars } from "./utils.ts";
+import { readChars } from "../utils.ts";
 
 const program = readChars("./inputs/inputs02.txt");
 // const dummyInput = "vbgyor";

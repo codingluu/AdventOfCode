@@ -1,4 +1,4 @@
-import { readMap } from "./utils.ts";
+import { readMap } from "../utils.ts";
 
 // const data: string[][] = readMap("inputs/inputs09.txt"); 
 const data: string[][] = readMap("inputs/inputs09_demo.txt"); 

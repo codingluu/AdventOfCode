@@ -1,4 +1,4 @@
-import { readLinesAsOneLine, readMap } from "./utils.ts";
+import { readLinesAsOneLine, readMap } from "../utils.ts";
 
 const data = readMap("inputs/inputs04.txt");
 

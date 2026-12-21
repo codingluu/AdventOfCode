@@ -1,4 +1,4 @@
-import { readNumbers } from "./utils.ts";
+import { readNumbers } from "../utils.ts";
 
 const data = readNumbers("inputs/input1.txt");
 const counted = new Map<number, number>();

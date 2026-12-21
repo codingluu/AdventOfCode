@@ -1,4 +1,4 @@
-import { readLines } from "./utils.ts"
+import { readLines } from "../utils.ts"
 
 const data: string[] = readLines("inputs/inputs06.txt");
 // const data: string[] = readLines("inputs/inputs06_demo.txt");

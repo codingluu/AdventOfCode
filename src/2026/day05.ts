@@ -1,4 +1,4 @@
-import { readWords } from "./utils.ts"
+import { readWords } from "../utils.ts"
 
 const inputs = readWords("inputs/inputs05.txt");
 

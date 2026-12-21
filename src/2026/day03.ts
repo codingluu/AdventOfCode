@@ -1,4 +1,4 @@
-import { readMap } from "./utils.ts";
+import { readMap } from "../utils.ts";
 
 const forrest = readMap("./inputs/inputs03.txt");
 // const forrest = readMap("./inputs/inputs03_demo.txt"); // Demo Forrest sollte 6 geben
