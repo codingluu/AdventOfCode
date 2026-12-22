@@ -1,72 +1,46 @@
 import { readLines } from "../utils.ts";
 
+type Range = [from: number, to: number];
+
 const data = readLines("inputs/inputs_2025_05.txt");
+const separator = data.indexOf(" "); // Leerzeile im Input enthält ein Leerzeichen
 
-const ranges = data.slice(0, data.indexOf(" "));
-const ids = data.slice(data.indexOf(" ") + 1, data.length);
+const ranges: Range[] = data.slice(0, separator).map(parseRange);
+const ids: number[] = data.slice(separator + 1).map(Number);
 
-const FROM = /\b\d+\b(?=-)/;
-const TO = /(?<=-)\d+/;
-
-const freshness = new Map<number, boolean>(); 
-
-function freshCheck(id: number, ranges: string[]): boolean{
-    for(let line of ranges){
-        if(id >= Number(line.match(FROM)) && id <= Number(line.match(TO))){
-            return true;
-        } else continue;
-    }
-    return false;
+function parseRange(line: string): Range {
+    const [from, to] = line.split("-").map(Number);
+    return [from, to];
 }
 
-function isFresh(id: number): boolean{
-    const cached = freshness.get(id);
-    if(cached !== undefined) return cached;
-
-    const result = freshCheck(id, ranges);
-    freshness.set(id, result);
-    // console.log(freshness)
-    return result;
+function isFresh(id: number, ranges: Range[]): boolean {
+    return ranges.some(([from, to]) => id >= from && id <= to);
 }
 
-function countFreshIdsInRange(ids: string[]): number{
-    let sum = 0;
-    
-    for(let id of ids){
-        if(isFresh(Number(id))) sum ++;
-    }
-    
-    return sum; // 770
+function countFreshIds(ids: number[], ranges: Range[]): number {
+    return ids.filter(id => isFresh(id, ranges)).length;
 }
 
-function countFreshIdsCleaned(ranges: string[]): number{
-    let sum = 0;
-    for(let range of ranges) sum += Number(range.match(TO)) - Number(range.match(FROM)) + 1;
+// Sortiert nach Start und fasst überlappende bzw. sich berührende Bereiche zusammen
+function mergeRanges(ranges: Range[]): Range[] {
+    const sorted = ranges.toSorted((a, b) => a[0] - b[0]);
+    const merged: Range[] = [];
 
-    return sum;
-}
-
-function cleanupRanges(ranges: string[]): string[]{
-    let sortedRanges = ranges.toSorted(ascending);
-
-    for(let i = 0; i < sortedRanges.length - 1; i++){
-        if(Number(sortedRanges[i].match(TO)) >= Number(sortedRanges[i + 1].match(FROM))){
-            sortedRanges[i] = String(sortedRanges[i].match(FROM)) + "-" + String(Math.max(Number(sortedRanges[i].match(TO)), Number(sortedRanges[i + 1].match(TO))));
-            sortedRanges[i + 1] = "0-0";
-            sortedRanges.sort(ascending);
+    for (const [from, to] of sorted) {
+        const last = merged.at(-1);
+        if (last && from <= last[1]) {
+            last[1] = Math.max(last[1], to);
+        } else {
+            merged.push([from, to]);
         }
     }
 
-    return sortedRanges.filter(isEmpty);
+    return merged;
 }
 
-function ascending(a: string, b:string) {
-  return Number(a.match(FROM)) - Number(b.match(FROM));
+function countIdsInRanges(ranges: Range[]): number {
+    return mergeRanges(ranges).reduce((sum, [from, to]) => sum + to - from + 1, 0);
 }
 
-function isEmpty(value: string) {
-  return value !== "0-0";
-}
-
-// console.log(countFreshIdsInRange(ids)); // Part 1: 770
-console.log(countFreshIdsCleaned(cleanupRanges(ranges))); // Part 2: 357674099117260
+console.log(countFreshIds(ids, ranges)); // Part 1: 770
+console.log(countIdsInRanges(ranges)); // Part 2: 357674099117260
