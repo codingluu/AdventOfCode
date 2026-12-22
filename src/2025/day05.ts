@@ -3,10 +3,7 @@ import { readLines } from "../utils.ts";
 const data = readLines("inputs/inputs_2025_05.txt");
 
 const ranges = data.slice(0, data.indexOf(" "));
-const ids = data.slice(data.indexOf(" ") + 1, data.length).map(Number);
-
-const demoRanges = [ "3-5", "10-14", "16-20", "12-18" ]
-const demoIds = [ "1", "5", "8", "11", "17", "32", "12", "18" ]
+const ids = data.slice(data.indexOf(" ") + 1, data.length);
 
 const FROM = /\b\d+\b(?=-)/;
 const TO = /(?<=-)\d+/;
@@ -42,33 +39,34 @@ function countFreshIdsInRange(ids: string[]): number{
     return sum; // 770
 }
 
-function countFreshIds(ranges: string[]): number{ // Set max exceeded mit Real Data
-    const freshIds = new Set();
+function countFreshIdsCleaned(ranges: string[]): number{
+    let sum = 0;
+    for(let range of ranges) sum += Number(range.match(TO)) - Number(range.match(FROM)) + 1;
 
-    for(let range of ranges){
-        let from = Number(range.match(FROM));
-        let to = Number(range.match(TO));
-        for(let i = from; i <= to; i++){
-            if(!freshIds.has(i)) freshIds.add(i);
+    return sum;
+}
+
+function cleanupRanges(ranges: string[]): string[]{
+    let sortedRanges = ranges.toSorted(ascending);
+
+    for(let i = 0; i < sortedRanges.length - 1; i++){
+        if(Number(sortedRanges[i].match(TO)) >= Number(sortedRanges[i + 1].match(FROM))){
+            sortedRanges[i] = String(sortedRanges[i].match(FROM)) + "-" + String(Math.max(Number(sortedRanges[i].match(TO)), Number(sortedRanges[i + 1].match(TO))));
+            sortedRanges[i + 1] = "0-0";
+            sortedRanges.sort(ascending);
         }
     }
 
-    return freshIds.size;
-}
-
-// Funktion das nur prüft ob in der Range und dann einen Zähler hochzählt – 
-// Nachteil: prüft nicht auf Duplikate (evtl. vorher Daten auf Duplikate prüfen und so säubern)
-
-function cleanupRanges(ranges: string[]): string[]{
-    ranges.sort(ascending);
-
-    for(let line of ranges){
-        line
-    }
+    return sortedRanges.filter(isEmpty);
 }
 
 function ascending(a: string, b:string) {
   return Number(a.match(FROM)) - Number(b.match(FROM));
 }
 
-console.log(countFreshIds2(demoRanges));
+function isEmpty(value: string) {
+  return value !== "0-0";
+}
+
+// console.log(countFreshIdsInRange(ids)); // Part 1: 770
+console.log(countFreshIdsCleaned(cleanupRanges(ranges))); // Part 2: 357674099117260
