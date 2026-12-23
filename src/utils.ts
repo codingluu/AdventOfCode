@@ -34,6 +34,11 @@ export function readLines(path: string): string[] {
     .split(/\r?\n/)
 }
 
+export function readLinesWithoutTrim(path: string): string[] {
+  return readFileSync(path, "utf8")
+    .split(/\r?\n/)
+}
+
 export function readLinesAsOneLine(path: string): string[] {
   return readFileSync(path, "utf8")
     .trim()
@@ -51,4 +56,18 @@ export function readDataSplit(path: string, splitChar: string):string[]{
   return readFileSync(path, "utf8")
     .trim()
     .split(splitChar)
+}
+
+export function readGrid(path: string): string[][]{
+  const grid: string[][] = [];
+  let zeilen = readFileSync(path, "utf8")
+    .trim()
+    .split(/\r?\n/);
+
+  for(let zeile of zeilen){
+    let abfolge = zeile.trim().split(/\s+/);
+    grid.push(abfolge);
+  }
+
+  return grid;
 }
